@@ -1,0 +1,79 @@
+<h2 class="title"> Products</h2>
+
+<!-- Filters -->
+<div class="filters">
+
+  <div class="filter-group">
+    <label>Product Name</label>
+    <input [(ngModel)]="searchName" placeholder="Enter product name" />
+  </div>
+
+  <div class="filter-group">
+    <label>Gender</label>
+    <select [(ngModel)]="gender">
+      <option value="">All</option>
+      <option value="MALE">Male</option>
+      <option value="FEMALE">Female</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Min Price</label>
+    <input type="number" [(ngModel)]="minPrice" />
+  </div>
+
+  <div class="filter-group">
+    <label>Max Price</label>
+    <input type="number" [(ngModel)]="maxPrice" />
+  </div>
+
+  <div class="filter-group action-btn">
+    <button (click)="search()">🔍 Search</button>
+  </div>
+
+</div>
+
+<div class="page-info">
+    Total Products: <strong>{{ totalCounts }}</strong>
+  </div>
+  <br>
+
+<!-- Product Grid -->
+<div *ngIf="products.length > 0; else noData" class="grid">
+  <div class="card" *ngFor="let p of products">
+    <h3>{{ p.name }}</h3>
+    <p class="price">₹{{ p.price }}</p>
+    <span class="tag">{{ p.gender }}</span>
+  </div>
+</div>
+
+<br>
+<!-- Pagination -->
+<div *ngIf="products.length > 0" class="pagination">
+
+  <div class="page-controls">
+    <button 
+      (click)="prevPage()" 
+      [disabled]="pageNumber === 0">
+      ⬅ Prev
+    </button>
+
+    <span class="page-text">
+      Page {{ pageNumber + 1 }} of {{ totalPages }}
+    </span>
+    <button 
+      (click)="nextPage()" 
+      [disabled]="pageNumber >= totalPages - 1">
+      Next ➡
+    </button>
+  </div>
+
+</div>
+
+<!-- Empty State -->
+<ng-template #noData>
+  <div class="empty">
+    <h3>No products found 😕</h3>
+    <p>Try adjusting your filters</p>
+  </div>
+</ng-template>
